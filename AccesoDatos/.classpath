@@ -3,8 +3,13 @@
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-1.8"/>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
-	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/jackson-core-2.11.0.rc1-javadoc.jar"/>
-	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/jackson-dataformat-xml-2.11.0.rc1-javadoc.jar"/>
-	<classpathentry kind="lib" path="C:/Users/0011528/Downloads/json-20190722.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/jackson-core-2.11.0.rc1-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/jackson-dataformat-xml-2.11.0.rc1-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/json-20190722.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/junit5-api-5.0.0-ALPHA.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/mysql-connector-java-8.0.19.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/hibernate-annotations-3.5.6-Final.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/hibernate-core-5.4.14.Final.jar"/>
+	<classpathentry kind="lib" path="C:/Users/0011528/Desktop/Ilerna/librerias/ejb3-persistence-1.0.2.GA-sources.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

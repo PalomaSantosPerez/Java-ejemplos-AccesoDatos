@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.gen5.api.Test;
 import org.junit.rules.TemporaryFolder;
 
 public class Pruebas {
