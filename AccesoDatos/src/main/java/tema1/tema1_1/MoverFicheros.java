@@ -16,22 +16,26 @@ public class MoverFicheros {
 	public static void main (String args[]) throws IOException {
 		
 		//Paso 1: primero creamos un directorio para trabajar con los ficheros, no es obligatorio pero sera practico para este ejercicio
-		File carpeta = new File("c://ejercicio");
+		File carpeta = new File("c:/ejercicio");
 		carpeta.mkdir();
 		//Paso2: creamos un fichero que utilizaremos para mover
-		File archivo = new File("c://ejercicio//ejemplo.txt");
+		File archivo = new File("c:/ejercicio/ejemplo.txt");
 		archivo.createNewFile();
 		
 		//Paso 3: Ejemplo practico para mover archivos con la api java.nio
-		Path origen = Files.move(Paths.get("c://ejercicio//ejemplo.txt"),  Paths.get("c://ejercicio//destinoEjemplo.txt"), StandardCopyOption.REPLACE_EXISTING); 
+		Path destino = Files.move(Paths.get("c:/ejercicio/ejemplo.txt"),  Paths.get("c:/ejercicio/destinoEjemplo.txt"), StandardCopyOption.REPLACE_EXISTING); 
+		System.out.println("Hemos movido el fichero. Ahora se encuentra en: " + destino.toString());
+		
 		
 		//Ejemplo practico para mover archivos con la api java.io
-		 File origenArchivo = new File("C:\\ficheroOrigen.txt");
+		 File origenArchivo = new File("C:ficheroOrigen.txt");
+		 origenArchivo.createNewFile();
 		 
 		 //Lo que hace basicamente es renombrar el archivo en un nuevo File
-		 if(origenArchivo.renameTo(new File("C:\\dest\\destino.txt"))){ 
+		 if(origenArchivo.renameTo(new File("C:/ejercicio/destino.txt"))){ 
 			 //y luego borrar el archivo de origen.
 			 origenArchivo.delete();
+			 System.out.println("Se ha movido el fichero."); 
 		 } else{ 
 		    System.out.println("Se ha producido un error."); 
 		 } 

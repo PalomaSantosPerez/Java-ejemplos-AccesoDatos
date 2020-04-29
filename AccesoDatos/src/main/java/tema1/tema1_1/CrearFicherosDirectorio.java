@@ -13,31 +13,39 @@ public class CrearFicherosDirectorio {
 		
 //		//Paquete file de java.io
 //		//Al crear el fichero file se le passa por parametro un String donde s ele indica el nombre
-//		//y extensión del fichero. Tambien se puede indicar ruta y nombre
+//		//y extensiï¿½n del fichero. Tambien se puede indicar ruta y nombre
 //		
 //		//Fichero con nombre y extension
 //		File fichero = new File("ejemplo1.txt");
 //		fichero.createNewFile();
 //		
-//		//Fichero con ruta, nombre y extensión
-		File archivo = new File("fichero.txt");
-		archivo.createNewFile();
-		System.out.println("Creado el fichero "+ archivo);
+//		//Fichero con ruta, nombre y extensiï¿½n
+		File archivo = new File("C:fichero.txt");
+		if(archivo.createNewFile()) {
+			System.out.println("Creado el fichero "+ archivo);
+		}else {
+			System.out.println("No se ha creado el fichero");
+		}
+		
 //		
 //		//Cuando queramos crear un directorio solo necesitaremos llamar a este metodo
-		archivo = new File("c:directorio/hola");
-		archivo.mkdir();
-		System.out.println("Creado el directorio "+ archivo);
+		archivo = new File("c:directorio");
+		if(archivo.mkdir()) {
+			System.out.println("Creado el directorio "+ archivo);
+		}
+		
+	
+
+		
 		
 //		//Como vemos el metodo es distinto y el nombre del fichero no tiene extension
 //		
 //		
 //		//Crear un fichero con paquete java.nio.file.Files
 //		
-		Path ruta = Paths.get("D:file.txt");
+		Path ruta = Paths.get("C:file.txt");
 		Path ejemploArchivo = Files.createFile(ruta);
 		System.out.println("Hemos creado un fichero "+ ejemploArchivo);
-//
 //		//Crear un directorio con paquete java.nio.file.Files
 //		
 		String nombre = "c://carpetaEjemplo";

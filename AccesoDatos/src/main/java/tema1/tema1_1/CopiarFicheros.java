@@ -26,6 +26,7 @@ public class CopiarFicheros {
 		 archivoOrigen.createNewFile();
 		 File archivoDestino = new File("c:destino.txt");
 		 archivoDestino.createNewFile();
+		 
 		    try (
 		    //Se lee el origen
 		      InputStream origen = new BufferedInputStream(new FileInputStream(archivoOrigen));

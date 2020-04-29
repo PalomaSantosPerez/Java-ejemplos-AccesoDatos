@@ -15,23 +15,41 @@ public class BorrarFicheros {
 		
 		//Paquete file de java.io
 		//Al crear el fichero file se le passa por parametro un String donde s ele indica el nombre
-		//y extensión del fichero. Tambien se puede indicar ruta y nombre
+		//y extensiï¿½n del fichero. Tambien se puede indicar ruta y nombre
 		
 		//Fichero con nombre y extension
-		File fichero = new File("ejemplo1.txt");
-		fichero.delete();
-		System.out.println("Hemos borrado un fichero" + fichero);
+		File archivo = new File("C:fichero.txt");
+
+		if(archivo.delete()) {
+			System.out.println("Hemos borrado un fichero");
+		}
+		
+		//Fichero con nombre y extension
+		File ejercicio2 = new File("C:fichero.txt");
+		archivo.deleteOnExit();
+			
 				
-		//Fichero con ruta, nombre y extensión
-		String nombrePath = "c:carpeta/fichero.txt";
+		//Fichero con ruta, nombre y extension
+		//Primero crearemos una carpeta, en este caso se crea porque no existe y sino nos dara error.
+		String nombrePath = "c:carpeta";
 		File ficheroCarpeta = new File(nombrePath);
+		ficheroCarpeta.mkdir();
+		//Indicamos la ruta con el directorio y el fichero que queremos crear
+		String nombrefichero = "c:carpeta/fichero.txt";
+		File ejemplo = new File(nombrefichero);
+		ejemplo.createNewFile();
+		
 		//Cogemos la ruta y lo borramos. Si no existe dara error
-		Path path = Paths.get(nombrePath); 
+		Path path = Paths.get(nombrefichero); 
 		try {
 			Files.delete(path);
 		}catch (IOException e) {
 			System.out.println("No existe la carpeta" + ficheroCarpeta);
 		}
+		
+		
+		
+		
 		
 		
 		System.out.println("Hemos borrado un fichero con ruta" + ficheroCarpeta);
