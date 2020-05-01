@@ -3,6 +3,7 @@ package main.java.tema2;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 
 public class Consulta {
@@ -15,7 +16,7 @@ public class Consulta {
 		Connection conn = null;
 		Statement stmt = null;
 		try {
-			// Paso 1: Realizamos la conexión
+			// Paso 1: Realizamos la conexiï¿½n
 			conn = conector.conector();
 			System.out.println("Nos hemos conectado a la BBDD");
 

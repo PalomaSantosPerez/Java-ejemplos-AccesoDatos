@@ -2,6 +2,7 @@ package main.java.tema2;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 
 
@@ -59,7 +60,7 @@ public class DescripcionDatos {
 		conn = conector.conector();
 		System.out.println("Nos hemos conectado a la BBDD");
 		
-		//Previamente habremos realizado la conexión
+		//Previamente habremos realizado la conexiï¿½n
 		Statement stmt = null;
 		stmt = conn.createStatement();
 		String sql = "CREATE TABLE estudiante (" + 
