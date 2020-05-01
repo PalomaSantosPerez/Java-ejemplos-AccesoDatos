@@ -20,6 +20,8 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+import main.java.objetos.Coche;
+
 
 public class XmlAObjeto {
 	
@@ -29,11 +31,15 @@ public class XmlAObjeto {
 	
 	public static void main (String args[]) throws SAXException, IOException, ParserConfigurationException {
 		//definimos un xml, funcionaria igual si crearamos un nuevo file con un xml alojado en un ftp o en una maquia.
-		String xml = "<coche>" + 
-	            "    <id>1</id>" + 
-	            "    <modelo>Ibiza</modelo>" + 
-	            "    <marca>seat</marca>" +  
-	            "</coche>";
+		String xml = "<?xml version= \"1.0\" encoding=\"UTF-8\"?>" + 
+				"<coches>" + 
+				"	<coche>" + 
+				"		<marca>Seat</marca>" + 
+				"		<modelo>Ibiza</modelo>" + 
+				"		<color>rojo</color>" + 
+				"		<matriculacion>2019</matriculacion>" + 
+				"	</coche>" + 
+				"</coches>";
 	 
 		JAXBContext jaxbContext;
 		
@@ -41,7 +47,7 @@ public class XmlAObjeto {
 			
 		    jaxbContext = JAXBContext.newInstance(Coche.class);              
 		    
-		    //Este objeto se encargara de la transformación a objeto Java que le indiquemos.
+		    //Este objeto se encargara de la transformaciï¿½n a objeto Java que le indiquemos.
 		    Unmarshaller jaxbUnmarshaller = jaxbContext.createUnmarshaller();
 		    Coche coche = (Coche) jaxbUnmarshaller.unmarshal(new StringReader(xml));
 		    
