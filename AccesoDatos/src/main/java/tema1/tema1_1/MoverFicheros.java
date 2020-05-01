@@ -12,7 +12,6 @@ import java.nio.file.StandardCopyOption;
 public class MoverFicheros {
 
 	
-	
 	public static void main (String args[]) throws IOException {
 		
 		//Paso 1: primero creamos un directorio para trabajar con los ficheros, no es obligatorio pero sera practico para este ejercicio
@@ -38,8 +37,6 @@ public class MoverFicheros {
 			 System.out.println("Se ha movido el fichero."); 
 		 } else{ 
 		    System.out.println("Se ha producido un error."); 
-		 } 
-
-
+		}
 	}
 }

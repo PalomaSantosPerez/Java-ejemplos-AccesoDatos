@@ -7,7 +7,7 @@ import java.io.RandomAccessFile;
 public class AccesoDatosAleatorio {
 	public static void main(String args[]) {
 
-		//Aquí escribiremos datos en un fichero que creamos de 0
+		//Aqui escribiremos datos en un fichero que creamos de 0
 		String texto = "Prueba de informacion acceso a datos";
 		writeToRandomAccessFile("prueba.txt", 10, texto);
 		System.out.println("Programa de prueba de acceso de datos aleatorio : " + texto);
@@ -21,15 +21,15 @@ public class AccesoDatosAleatorio {
 	/*
 	 * Metodo para leer des del objeto RandomAccesFile en Java
 	 */
-	public static String readFromRandomAccessFile(String fichero, int position) {
+	public static String readFromRandomAccessFile(String fichero, int posicion) {
 		String datos = null;
 		try {
 			RandomAccessFile lectura = new RandomAccessFile(fichero, "rw");
 
-			// Se mueve a la posición del fichero que le indiquemos
-			lectura.seek(position);
+			// Se mueve a la posicion del fichero que le indiquemos
+			lectura.seek(posicion);
 
-			//Aquí leemos el string de datos desde el objeto RandomAccesFile
+			//Aqui leemos el string de datos desde el objeto RandomAccesFile
 			datos = lectura.readUTF();
 
 			lectura.close();
@@ -49,7 +49,7 @@ public class AccesoDatosAleatorio {
 			//Creamos un nuevo fichero apto para lectura y escriptura
 			RandomAccessFile archivo = new RandomAccessFile(fichero, "rw");
 
-			// Se mueve a la posición del fichero que le indiquemos
+			// Se mueve a la posicion del fichero que le indiquemos
 			archivo.seek(posicion);
 
 			//Escribe los datos en un string

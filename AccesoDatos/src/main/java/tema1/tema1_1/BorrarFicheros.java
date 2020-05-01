@@ -15,7 +15,7 @@ public class BorrarFicheros {
 		
 		//Paquete file de java.io
 		//Al crear el fichero file se le passa por parametro un String donde s ele indica el nombre
-		//y extensi�n del fichero. Tambien se puede indicar ruta y nombre
+		//y extension del fichero. Tambien se puede indicar ruta y nombre
 		
 		//Fichero con nombre y extension
 		File archivo = new File("C:fichero.txt");

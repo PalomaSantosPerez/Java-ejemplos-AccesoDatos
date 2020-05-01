@@ -31,7 +31,9 @@ public class EjemploDOM {
 			//Le pasamos el XML
 			Document doc = db.parse(arxXml);  
 			doc.getDocumentElement().normalize();  
-			System.out.println("Root element :" + doc.getDocumentElement().getNodeName());
+			
+			System.out.println("Elemento raíz:" + doc.getDocumentElement().getNodeName());
+			
 			NodeList nodeList = doc.getElementsByTagName("coche");  
 			//Creamos un bucle para leer los datos del xml y los mostramos en la consola
 			for (int itr = 0; itr < nodeList.getLength(); itr++)  {  
