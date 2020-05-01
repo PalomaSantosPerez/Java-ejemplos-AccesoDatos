@@ -19,7 +19,7 @@ public class ConnectorBBDD {
 			// Esto se encarga de cargar el driver de MySQL
 			Class.forName(JDBC_DRIVER);
 			// Establecemos la conexion
-			Connection connect = DriverManager.getConnection(DB_URL + "user=" + USUARIO + " &password=" + CONTA);
+			connect = DriverManager.getConnection(DB_URL + "user=" + USUARIO + " &password=" + CONTA);
 
 		} catch (Exception e) {
 			throw e;
