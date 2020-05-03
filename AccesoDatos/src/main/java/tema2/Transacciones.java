@@ -5,6 +5,8 @@ import java.sql.SQLException;
 import java.sql.Savepoint;
 import java.sql.Statement;
 
+import com.mysql.cj.x.protobuf.MysqlxSql.StmtExecute;
+
 import main.java.tema2.utils.ConnectorBBDD;
 
 
@@ -42,20 +44,29 @@ public class Transacciones {
 
 	}
 	
-	public void ejemploTransaccion() throws SQLException {
-		//Paso 1. Establecemos conexion
-		conn.setAutoCommit(false);
-		Statement stmt = conn.createStatement();
+	public void ejemploTransaccion() {
+		Statement stmt = null;
+		try {
+			//Paso 1. Establecemos conexion
+			conn.setAutoCommit(false);
+			stmt = conn.createStatement();
 
-		String sql = "INSERT INTO Estudiante VALUES (1, '20', 'Julio', 'Luz', '19')";
-		stmt.executeUpdate(sql);  
+			String sql = "INSERT INTO Estudiante VALUES (1, '20', 'Julio', 'Luz', '19')";
+			stmt.executeUpdate(sql);  
 
-		//Paso 2. Ejemplo de sentencia erronea que bloqueara la transaccion
-		sql = "INSERTED IN Estudiante VALUES (107, 22, 'Juan', 'ejemplo')";
-		stmt.executeUpdate(sql);
+			//Paso 2. Ejemplo de sentencia erronea que bloqueara la transaccion
+			sql = "INSERTED IN Estudiante VALUES (107, 22, 'Juan', 'ejemplo')";
+			stmt.executeUpdate(sql);
 
-		//Paso 3. Realizamos commit si no se produce ningun error
-		conn.commit();
+			//Paso 3. Realizamos commit si no se produce ningun error
+			conn.commit();
+		}catch (Exception e) {
+			System.out.println("Se ha producido un error: " + e.getMessage());
+		}
+		finally {
+			stmt.close();
+		}
+		
 
 	}
 
