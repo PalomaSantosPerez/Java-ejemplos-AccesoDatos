@@ -3,6 +3,9 @@ package main.java.tema2;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Savepoint;
+import java.sql.Statement;
+
+import main.java.tema2.utils.ConnectorBBDD;
 
 
 
@@ -15,15 +18,15 @@ public class Transacciones {
 		Savepoint savepoint1 = null;
 		
 		try{
-			// Paso 1. Previamente habremos realizado la conexión
-			//Paso 2. Creamos un nuevo objeto Statement y estableemos la transacción manual
+			// Paso 1. Previamente habremos realizado la conexion
+			//Paso 2. Creamos un nuevo objeto Statement y estableemos la transaccion manual
 		conn.setAutoCommit(false);
 		Statement stmt = conn.createStatement();
 		//Paso 3. Creamos un nuevo Savepoint
 		savepoint1 = conn.setSavepoint("punto de backup");
 
-		String consulta = "INSERT INTO Estudiante VALUES (1, ‘20’, 'Julio', 'Luz', '19')";
-		// Paso 4. Ejecución
+		String consulta = "INSERT INTO Estudiante (id, dni, nombre, apellido, edad) VALUES (22, '11111111H', 'Zara', 'Ali', 18)";
+		// Paso 4. Ejecuciï¿½n
 		stmt.executeUpdate(consulta);
 
 		//Paso 5. Prueba de insert mal hecho
@@ -39,7 +42,7 @@ public class Transacciones {
 
 	}
 	
-	public void ejemplotransaccion() throws SQLException {
+	public void ejemploTransaccion() throws SQLException {
 		//Paso 1. Establecemos conexion
 		conn.setAutoCommit(false);
 		Statement stmt = conn.createStatement();

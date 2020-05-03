@@ -1,50 +1,89 @@
 package main.java.tema2;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.sql.CallableStatement;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-
-import com.mysql.cj.jdbc.CallableStatement;
+import java.sql.Statement;
+import java.sql.Types;
 
 import main.java.objetos.Estudiante;
+import main.java.tema2.utils.ConnectorBBDD;
 
 public class Procedimiento {
 
 	static ConnectorBBDD conector = null;
 
-	public void procedimiento() throws Exception {
+	public void procedimientoLlamada() throws Exception {
 		Connection conn = null;
-		PreparedStatement stmt = null;
-		BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
-		int id = -1;
-		Connection cn = null;
+		CallableStatement llamadaProcedure =null;
 		Estudiante estudiante = new Estudiante();
 
 		try {
-			// Paso 1: Realizamos la conexión
+			// Paso 1: Realizamos la conexiï¿½n
 			conn = conector.conector();
 			System.out.println("Nos hemos conectado a la BBDD");
 			
+			String sql = "{call ObtenerDatosEstudiante (?,?)}";
 			// Paso 2: Llamada al procedimiento almacenado, tiene que existir en la BBDD
-			CallableStatement llamadaProcedure = cn.prepareCall("{call ObtenerDatosEstudiante (?,?,?)}");
-
-			//Paso 3: añadimos el parametro 
+			llamadaProcedure = conn.prepareCall(sql);
+			
+			//Paso 3: Definimos el parametro OUT
+			llamadaProcedure.registerOutParameter(2, Types.VARCHAR);
+			//Paso 4: definimos el parametro IN
 			llamadaProcedure.setInt(1, estudiante.getId());
-			llamadaProcedure.setString(2, estudiante.getNombre());
-			llamadaProcedure.setInt(3, estudiante.getEdad());
 
-			//Paso 4:  Ejecuta el procedimiento almacenado
-			llamadaProcedure.execute();
+			//Paso 5:  Ejecuta el procedimiento almacenado
+			boolean resultado = llamadaProcedure.execute();
+			if(resultado) {
+				ResultSet lista = llamadaProcedure.getResultSet();
+				while (lista.next()) {
+			      //Obtenemos el DNI 
+					String dni = lista.getString("dni");
+					System.out.println(dni);
+			    }
+			}
 		} catch (SQLException ex) {
-			System.out.println("Se ha producido un error en la ejecución de la SQL: " + ex.getMessage());
+			System.out.println("Se ha producido un error en la ejecucion de la SQL: " + ex.getMessage());
 		} finally {
-//			Paso5: Cerramos las conexiones y los objetos
 			try {
-				cn.close();
+				llamadaProcedure.close();
 			} catch (SQLException ex) {
-				System.out.println("Se ha producido un error al cerrar la conexión: " + ex.getMessage());
+				System.out.println("Se ha producido un error al cerrar la conexion: " + ex.getMessage());
+			}
+		}
+	}
+	
+	public void crearStatement() throws Exception {
+		Connection conn = null;
+		Statement stmt = null;
+
+		try {
+			// Paso 1: Realizamos la conexion
+			conn = conector.conector();
+			System.out.println("Nos hemos conectado a la BBDD");
+			//Paso2: definimos el procedimiento
+			String procedure = "DELIMITER $$" + 
+					"DROP PROCEDURE IF EXISTS `ILERNA`.`ObtenerDatosEstudiante` $$" + 
+					"CREATE PROCEDURE `ILERNA`.`ObtenerDatosEstudiante` " + 
+					"   (IN ES_ID INT, OUT ES_DNI VARCHAR(255))" + 
+					"BEGIN" + 
+					"   SELECT DNI INTO ES_DNI" + 
+					"   FROM ESTUDIANTE" + 
+					"   WHERE ID = ES_ID;" + 
+					"END $$" + 
+					"DELIMITER ;";
+			// Paso 3: Creamos el objeto Statement de la conexion
+			stmt = conn.createStatement();
+			//Paso 4 : ejecutamos la sql
+			stmt.execute(procedure);
+		} catch (SQLException ex) {
+			System.out.println("Se ha producido un error en la ejecucion de la SQL: " + ex.getMessage());
+		} finally {
+			try {
+				stmt.close();
+			} catch (SQLException ex) {
+				System.out.println("Se ha producido un error al cerrar la conexion: " + ex.getMessage());
 			}
 		}
 	}

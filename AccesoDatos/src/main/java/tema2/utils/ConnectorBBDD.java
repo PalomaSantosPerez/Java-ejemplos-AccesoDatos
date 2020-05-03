@@ -1,4 +1,4 @@
-package main.java.tema2;
+package main.java.tema2.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -11,7 +11,7 @@ public class ConnectorBBDD {
 	// JDBC driver name and database URL
 	static final String JDBC_DRIVER = "com.mysql.jdbc.Driver";
 	static final String DB_URL = "jdbc:mysql://localhost/ilerna";
-	static final String USUARIO = "usuario";
+	static final String USUARIO = "alumno";
 	static final String CONTA = "password";
 	
 	public Connection conector() throws Exception {
@@ -30,3 +30,6 @@ public class ConnectorBBDD {
 	}
 
 }
+
+
+
