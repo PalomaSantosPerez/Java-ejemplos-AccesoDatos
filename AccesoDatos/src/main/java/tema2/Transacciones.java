@@ -5,8 +5,6 @@ import java.sql.SQLException;
 import java.sql.Savepoint;
 import java.sql.Statement;
 
-import com.mysql.cj.x.protobuf.MysqlxSql.StmtExecute;
-
 import main.java.tema2.utils.ConnectorBBDD;
 
 
@@ -63,8 +61,15 @@ public class Transacciones {
 		}catch (Exception e) {
 			System.out.println("Se ha producido un error: " + e.getMessage());
 		}
-		finally {
-			stmt.close();
+		finally{
+			//Cerramos la connexion
+			try{
+				if(stmt!=null)
+					stmt.close();
+					conn.close();
+			}catch(SQLException se){
+				System.out.println("No se ha podido cerrar la conexión.");
+			}
 		}
 		
 
