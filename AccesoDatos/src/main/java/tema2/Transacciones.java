@@ -51,7 +51,7 @@ public class Transacciones {
 			conn.setAutoCommit(false);
 			stmt = conn.createStatement();
 
-			String sql = "INSERT INTO Estudiante VALUES (1, '20', 'Julio', 'Luz', '19')";
+			String sql = "INSERT INTO Estudiante (id, dni, nombre, apellido, edad) VALUES (1, '20', 'Julio', 'Luz', '19')";
 			stmt.executeUpdate(sql);  
 
 			//Paso 2. Ejemplo de sentencia erronea que bloqueara la transaccion
