@@ -20,9 +20,9 @@ public class CopiarFicheros {
 		// Ejemplo de copiado de archivos con java.io
 
 		// Primero se crean los ficheros
-		File archivoOrigen = new File("c:origen.txt");
+		File archivoOrigen = new File("src/main/resources/copiarFicheros/origen.txt");
 		archivoOrigen.createNewFile();
-		File archivoDestino = new File("c:destino.txt");
+		File archivoDestino = new File("src/main/resources/copiarFicheros/destino.txt");
 		archivoDestino.createNewFile();
 
 		try {
@@ -41,10 +41,10 @@ public class CopiarFicheros {
 			}
 
 			// Ejemplo de copiado de datos con la api java.nio
-			Path orig = Paths.get("c:ejemploCopia.txt");
+			Path orig = Paths.get("src/main/resources/copiarFicheros/ejemploCopia.txt");
 			Path ejemploOrigen = Files.createFile(orig);
 
-			Path dest = Paths.get("c:destino");
+			Path dest = Paths.get("src/main/resources/copiarFicheros/destino");
 			Path ejemploDestino = Files.createFile(dest);
 
 			Files.copy(orig, dest, StandardCopyOption.REPLACE_EXISTING);

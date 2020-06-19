@@ -18,24 +18,24 @@ public class BorrarFicheros {
 		//y extension del fichero. Tambien se puede indicar ruta y nombre
 		
 		//Fichero con nombre y extension
-		File archivo = new File("C:fichero.txt");
+		File archivo = new File("src/main/resources/crearFicheros/fichero.txt");
 
 		if(archivo.delete()) {
 			System.out.println("Hemos borrado un fichero");
 		}
 		
 		//Fichero con nombre y extension
-		File ejercicio2 = new File("C:fichero.txt");
+		File ejercicio2 = new File("src/main/resources/crearFicheros/fichero.txt");
 		archivo.deleteOnExit();
 			
 				
 		//Fichero con ruta, nombre y extension
 		//Primero crearemos una carpeta, en este caso se crea porque no existe y sino nos dara error.
-		String nombrePath = "c:carpeta";
+		String nombrePath = "src/main/resources/crearFicheros/directorio";
 		File ficheroCarpeta = new File(nombrePath);
 		ficheroCarpeta.mkdir();
 		//Indicamos la ruta con el directorio y el fichero que queremos crear
-		String nombrefichero = "c:carpeta/fichero.txt";
+		String nombrefichero = "src/main/resources/crearFicheros/ejercicio/fichero.txt";
 		File ejemplo = new File(nombrefichero);
 		ejemplo.createNewFile();
 		

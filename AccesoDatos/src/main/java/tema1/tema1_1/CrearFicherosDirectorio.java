@@ -20,7 +20,7 @@ public class CrearFicherosDirectorio {
 //		fichero.createNewFile();
 //		
 //		//Fichero con ruta, nombre y extensi�n
-		File archivo = new File("C:fichero.txt");
+		File archivo = new File("src/main/resources/crearFicheros/fichero.txt");
 		if(archivo.createNewFile()) {
 			System.out.println("Creado el fichero "+ archivo);
 		}else {
@@ -29,7 +29,7 @@ public class CrearFicherosDirectorio {
 		
 //		
 //		//Cuando queramos crear un directorio solo necesitaremos llamar a este metodo
-		archivo = new File("c:directorio");
+		archivo = new File("src/main/resources/crearFicheros/directorio");
 		if(archivo.mkdir()) {
 			System.out.println("Creado el directorio "+ archivo);
 		}
@@ -43,12 +43,12 @@ public class CrearFicherosDirectorio {
 //		
 //		//Crear un fichero con paquete java.nio.file.Files
 //		
-		Path ruta = Paths.get("C:file.txt");
+		Path ruta = Paths.get("src/main/resources/crearFicheros/file.txt");
 		Path ejemploArchivo = Files.createFile(ruta);
 		System.out.println("Hemos creado un fichero "+ ejemploArchivo);
 //		//Crear un directorio con paquete java.nio.file.Files
 //		
-		String nombre = "c://carpetaEjemplo";
+		String nombre = "src/main/resources/crearFicheros/carpetaEjemplo";
 		Path nombreRuta = Paths.get(nombre); 
 		Files.createDirectories(nombreRuta);
 		
