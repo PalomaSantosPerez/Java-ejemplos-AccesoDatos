@@ -29,6 +29,7 @@ public class Select {
 
 			// Paso 3: Imprimimos el resultado por pantalla
 			while (rs.next()) {
+				
 				// Obtenemos los datos de cada columna
 				int id = rs.getInt("id");
 				String nombre = rs.getString("nombre");

@@ -16,6 +16,7 @@ public class Alter {
 	public void modificarBaseDatos() throws Exception {
 		Statement stmt = null;
 		try {
+			conector = new ConnectorBBDD();
 			// Paso 1: Realizamos la conexion
 			conn = conector.conector();
 			System.out.println("Nos hemos conectado a la BBDD");
@@ -39,6 +40,7 @@ public class Alter {
 		Statement stmt = null;
 		try {
 			//Paso 1: Realizamos la conexion
+			conector = new ConnectorBBDD();
 			conn = conector.conector();
 			System.out.println("Nos hemos conectado a la BBDD");
 			
@@ -59,10 +61,11 @@ public class Alter {
 		}
 	}
 	
-	public void añadirComentarioTabla() throws Exception {
+	public void anadirComentarioTabla() throws Exception {
 		Statement stmt = null;
 		try {
 			//Paso 1: Realizamos la conexion
+			conector = new ConnectorBBDD();
 			conn = conector.conector();
 			System.out.println("Nos hemos conectado a la BBDD");
 			
@@ -83,10 +86,11 @@ public class Alter {
 		}
 	}
 	
-	public void añadirColumna() throws Exception {
+	public void anadirColumna() throws Exception {
 		Statement stmt = null;
 		try {
 			//Paso 1: Realizamos la conexion
+			conector = new ConnectorBBDD();
 			conn = conector.conector();
 			System.out.println("Nos hemos conectado a la BBDD");
 			

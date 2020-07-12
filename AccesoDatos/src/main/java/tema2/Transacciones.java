@@ -42,6 +42,7 @@ public class Transacciones {
 
 	}
 	
+
 	public void ejemploTransaccion() {
 		Statement stmt = null;
 		try {
