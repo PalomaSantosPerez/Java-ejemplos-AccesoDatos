@@ -1,4 +1,4 @@
-package test.java;
+package test.java.tema1;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;

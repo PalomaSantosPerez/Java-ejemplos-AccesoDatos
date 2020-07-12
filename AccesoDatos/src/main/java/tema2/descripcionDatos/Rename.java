@@ -1,11 +1,9 @@
 package main.java.tema2.descripcionDatos;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import main.java.objetos.Estudiante;
 import main.java.tema2.utils.ConnectorBBDD;
 
 public class Rename {
