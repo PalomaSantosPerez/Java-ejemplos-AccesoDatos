@@ -61,7 +61,7 @@ public class Alter {
 		}
 	}
 	
-	public void añadirComentarioTabla() throws Exception {
+	public void anadirComentarioTabla() throws Exception {
 		Statement stmt = null;
 		try {
 			//Paso 1: Realizamos la conexion
@@ -86,7 +86,7 @@ public class Alter {
 		}
 	}
 	
-	public void añadirColumna() throws Exception {
+	public void anadirColumna() throws Exception {
 		Statement stmt = null;
 		try {
 			//Paso 1: Realizamos la conexion

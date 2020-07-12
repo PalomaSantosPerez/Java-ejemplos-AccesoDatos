@@ -28,7 +28,7 @@ public class MoverFicheros {
 //		
 //		
 //		//Ejemplo practico para mover archivos con la api java.io
-		 File origenArchivo = new File("C:ficheroOrigen.txt");
+		 File origenArchivo = new File("src/main/resources/crearFicheros/ejercicio/ficheroOrigen.txt");
 		 origenArchivo.createNewFile();
 //		 
 //		 //Lo que hace basicamente es renombrar el archivo en un nuevo File
